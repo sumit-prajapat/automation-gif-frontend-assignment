@@ -135,7 +135,7 @@ Then open http://localhost:8000 for the overview, or http://localhost:8000/work.
 ## Deploy
 
 It's a static site with no build step.
-- **Netlify:** "Add new site → Import from Git", pick the repo, leave the build command empty, publish directory `/`.
+- **Netlify:** "Add new site → Import from Git" and pick the repo. `netlify.toml` already says there is no build and the root is published.
 - **Vercel:** "Add New → Project", import the repo, framework preset **Other**, no build command, output directory `.`.
 - **GitHub Pages:** Settings → Pages → Deploy from branch → `main` / root.
 
