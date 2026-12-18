@@ -1,4 +1,5 @@
-// Theme: follows the system by default, and remembers an explicit choice.
+// Theme: light by default, whatever the visitor's system is set to. Light,
+// Auto (follow the system) and Dark are all remembered once picked.
 // localStorage can throw (private mode, blocked storage), so every call is guarded.
 
 const KEY = "allwork.theme";
@@ -9,8 +10,7 @@ function read() {
 }
 function write(value) {
   try {
-    if (value === "system") localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, value);
+    localStorage.setItem(KEY, value);
   } catch { /* preference just won't persist */ }
 }
 
@@ -25,7 +25,7 @@ export function applyTheme(choice) {
 
 export function initTheme() {
   const stored = read();
-  const choice = stored === "light" || stored === "dark" ? stored : "system";
+  const choice = stored === "dark" || stored === "system" ? stored : "light";
   applyTheme(choice);
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-theme-choice]");

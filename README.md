@@ -151,7 +151,7 @@ It's a static site with no build step.
 | `js/data.js` | Loads the JSON, works out urgency, sorts, builds the 5× data |
 | `js/state.js` | One state object for filters, plus the filter logic |
 | `js/render.js` | Headline numbers, people strip, filters, grouped list, detail panel, empty states |
-| `js/theme.js` | Light / Auto / Dark switch, remembered in localStorage |
+| `js/theme.js` | Light / Auto / Dark switch: opens in light, remembers the choice in localStorage |
 | `js/app.js` | Wires everything up and handles events |
 
 ## The data
