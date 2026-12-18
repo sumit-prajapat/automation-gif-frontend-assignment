@@ -75,7 +75,47 @@ None in the JSON. Everything new (days late, due label, urgency group, "waiting 
 
 ### How I used AI
 
-_Edit this to be accurate for you._ I used Claude (Anthropic) as a pair programmer. I chose the three questions and the grouping, and used the AI to draft the module structure, CSS and commit messages, then to screenshot the page in headless Chrome at laptop and phone sizes, in both themes and all three states. That screenshot pass caught a real bug: the empty state still showed the filters, because `display:flex` was overriding the `hidden` attribute. I reviewed and changed _(say what you changed)_.
+I used two AI tools: **Claude** (Anthropic) and **Google Antigravity**.
+
+**What Claude did.** I gave Claude the assignment brief and the starter repo. It
+proposed the three questions (what's late, what's due today, what's stuck and
+who's holding it), the urgency grouping, and the row redesign. It wrote the code
+in small steps and committed after each one, so the history shows how the design
+changed. It also screenshotted the page in a headless browser at laptop and phone
+sizes, in both themes and all three states. That check caught a bug: the empty
+state still showed the filters, because `display: flex` was overriding the
+`hidden` attribute.
+
+**What I did.** I read through the design reasoning and the code to understand
+each choice, for example why "Normal" priority isn't shown, why the
+"Waiting on someone" number is bigger than its group, and why dates are read as
+UTC. I pushed the project to my own repo, deployed it on Netlify, and tested the
+live site on my laptop and phone.
+
+**What I changed with Antigravity.** After the first version, I opened the
+project in Antigravity and asked Claude, running inside it, how to make the
+screen friendlier. It suggested a ranked list of improvements; I went with the
+six it recommended first, and it
+built them, one commit each, checking each one with screenshots:
+- **Today's date at the top** ("Friday 20 Nov"), because every "3 days late" and
+  "Due today" is relative to it and the page never said what today was.
+- **Late jobs sorted by how late they are**, most overdue first. Sorting by
+  priority first made the column read 3, 2, 4, 4, 3, 2 days late, which looked
+  random; priority now only breaks ties.
+- **Quieter tags.** "To do", "In progress" and "Low" became plain grey text, so
+  only the tags that change what you do next (Urgent, High, Blocked, With client)
+  stand out.
+- **The demo-data switch moved** out of the top bar to the foot of the sidebar
+  (below the list on a phone), since only reviewers need it. On phones the
+  "Who's carrying it" strip also fades at the edge to show it scrolls.
+- **A job detail panel.** Clicking a job opens a side panel with the owners' full
+  names and roles, the exact due date and one sentence on why the job is in its
+  group.
+- **Pinned group headings**, so in the 5× state you always know whether you're
+  reading Late or Later.
+
+**What I'd do differently.** _[one honest sentence, e.g. "I'd sketch the
+layout on paper before involving AI, so the first idea is mine."]_
 
 ---
 
