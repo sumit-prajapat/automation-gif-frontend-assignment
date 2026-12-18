@@ -1,5 +1,5 @@
 import { initTheme } from "./theme.js";
-import { loadData, decorate, multiply, escapeHtml } from "./data.js";
+import { loadData, decorate, multiply, escapeHtml, formatLongDate } from "./data.js";
 import {
   state, subscribe, update, toggleFocus, resetFilters, applyBaseFilters, applyFocus,
 } from "./state.js";
@@ -62,9 +62,10 @@ async function main() {
       b.setAttribute("aria-pressed", String(b.dataset.dataset === state.dataset));
     }
     const clientCount = new Set(all.map((i) => i.client)).size;
-    dom.subtitle.textContent = all.length
-      ? `${all.length} jobs across ${clientCount} clients`
-      : "No jobs yet";
+    const counts = all.length ? `${all.length} jobs across ${clientCount} clients` : "No jobs yet";
+    dom.subtitle.innerHTML =
+      `<time class="today" datetime="${escapeHtml(today)}">${escapeHtml(formatLongDate(today))}</time>` +
+      `<span class="sep">·</span>${escapeHtml(counts)}`;
 
     const base = applyBaseFilters(all);
     const visible = applyFocus(base);

@@ -84,6 +84,8 @@ h1 {
   font: italic 15px var(--serif);
   color: var(--ink-soft);
 }
+.subtitle .today { font-style: normal; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--ink); }
+.subtitle .sep { padding: 0 6px; }
 
 /* Small controls (theme switch, dataset switch) ------------------------ */
 .switch {

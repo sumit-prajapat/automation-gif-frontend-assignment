@@ -33,6 +33,16 @@ export function formatDue(iso) {
   return `${MONTHS[m - 1]} ${d}`;
 }
 
+const WEEKDAYS_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** "Friday 20 Nov" (or "Friday 20 Nov 2026" with year). Every "late" and
+ *  "due today" on the page is relative to this date, so the page says it. */
+export function formatLongDate(iso, withYear = false) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const weekday = WEEKDAYS_LONG[new Date(toUTC(iso)).getUTCDay()];
+  return `${weekday} ${d} ${MONTHS[m - 1]}${withYear ? ` ${y}` : ""}`;
+}
+
 /** Plain-language due text. "3 days late" is readable at a glance; "Nov 17" is not. */
 function dueLabel(days, iso) {
   if (days < -1) return `${Math.abs(days)} days late`;
