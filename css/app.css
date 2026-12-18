@@ -264,8 +264,14 @@ h1 {
   display: flex;
   align-items: baseline;
   gap: var(--s3);
-  padding-bottom: var(--s2);
+  padding: var(--s3) 0 var(--s2);
   border-bottom: 1px solid var(--rule);
+  /* In the 5x state a group runs for screens; the heading stays pinned so
+     you always know whether you are looking at late work or later work. */
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--page);
 }
 .group-head h2 {
   margin: 0;
