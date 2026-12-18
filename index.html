@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What do I do first? · All work redesign</title>
+  <meta name="description" content="A redesign of a production studio's All work screen, so late and blocked work stops getting lost. Frontend intern assignment for Wyrd Media Labs.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="./">All work<span>redesign</span></a>
+    <div class="top-right">
+      <div class="switch" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="system" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+      <a class="pill ghost" href="https://github.com/sumit-prajapat/automation-gif-frontend-assignment">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero ------------------------------------------------------------ -->
+    <section class="hero">
+      <p class="badge"><span class="badge-num">5s</span><span class="dot" aria-hidden="true"></span>Frontend intern assignment · Wyrd Media Labs</p>
+      <h1>
+        <span class="line">50 jobs. <span class="outline">5 clients.</span></span>
+        <em class="line accent">What do I do first?</em>
+      </h1>
+      <p class="lede">
+        The old <strong>All work</strong> screen gave every job the same weight, so late and
+        blocked work got lost among the rest. This redesign opens on what's late, then what
+        lands today, then who's waiting on whom. Each one can be answered <em>in under five seconds</em>.
+      </p>
+      <div class="cta-wrap">
+        <a class="cta" href="work.html">
+          Explore the workspace
+          <span class="cta-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="text-link" href="https://github.com/sumit-prajapat/automation-gif-frontend-assignment#the-note">Read the design note</a>
+      </div>
+    </section>
+
+    <!-- Ticker: the numbers are read from the real data ----------------- -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="ticker"></div>
+    </div>
+
+    <!-- The three questions --------------------------------------------- -->
+    <section class="section" aria-labelledby="q-title">
+      <p class="eyebrow">01 / The brief</p>
+      <h2 id="q-title">Three questions at <em class="accent">10 am.</em></h2>
+      <p class="section-lede">Each headline number in the workspace answers one of them, and opens the jobs behind it.</p>
+      <div class="questions">
+        <a class="question" data-tone="late" href="work.html?focus=late">
+          <span class="q-num" data-count="late">10</span>
+          <span class="q-label">Late</span>
+          <span class="q-text">What's already late, and how late is it?</span>
+          <span class="q-go">See them <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="question" data-tone="today" href="work.html?focus=today">
+          <span class="q-num" data-count="today">5</span>
+          <span class="q-label">Due today</span>
+          <span class="q-text">What has to go out today?</span>
+          <span class="q-go">See them <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="question" data-tone="stuck" href="work.html?focus=stuck">
+          <span class="q-num" data-count="stuck">12</span>
+          <span class="q-label">Waiting on someone</span>
+          <span class="q-text">What's stuck with someone else, and who's holding it?</span>
+          <span class="q-go">See them <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Before / after -------------------------------------------------- -->
+    <section class="section" aria-labelledby="ba-title">
+      <p class="eyebrow">02 / The change</p>
+      <h2 id="ba-title">Same data. <span class="outline">Different</span> <em class="accent">hierarchy.</em></h2>
+      <div class="compare">
+        <figure>
+          <div class="shot"><img src="docs/starting-screen.png" alt="The starting screen: a flat table of 50 jobs, every row with the same weight." loading="lazy"></div>
+          <figcaption><span class="tag">Before</span> A flat table. Every job looks the same.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot">
+            <img class="only-light" src="docs/after-laptop-light.png" alt="The redesign: three headline numbers, then jobs grouped as Late, Due today and Waiting on someone." loading="lazy">
+            <img class="only-dark" src="docs/after-laptop-dark.png" alt="" loading="lazy">
+          </div>
+          <figcaption><span class="tag tag-hot">After</span> Opens on what's late, grouped in the order you'd work it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- What changed ---------------------------------------------------- -->
+    <section class="section" aria-labelledby="wc-title">
+      <p class="eyebrow">03 / The decisions</p>
+      <h2 id="wc-title">Removed. Grouped. <em class="accent">Moved.</em></h2>
+      <div class="decisions">
+        <article>
+          <h3>Removed</h3>
+          <ul>
+            <li>The 9-column table, which gave every field equal weight.</li>
+            <li>"Normal" priority on 24 rows. No tag now means normal.</li>
+            <li>Raw dates as the label. "3 days late" beats "Nov 17".</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Grouped</h3>
+          <ul>
+            <li>Jobs by urgency: Late → Today → Waiting → Next 7 days → Later.</li>
+            <li>Client, brand, type and ID on one quiet line under the title.</li>
+            <li>Open work per person, with how much of it is late.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Moved</h3>
+          <ul>
+            <li>Three headline numbers to the top. Each one is a filter.</li>
+            <li>Done work folded away, one click to open.</li>
+            <li>Full details behind a click on any job.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- States ---------------------------------------------------------- -->
+    <section class="section" aria-labelledby="st-title">
+      <p class="eyebrow">04 / The stress test</p>
+      <h2 id="st-title">Holds up at <span class="outline">0</span>, 50 and <em class="accent">250.</em></h2>
+      <div class="states">
+        <a class="state" href="work.html?state=empty"><span class="state-n">0</span><span>Empty: nothing to filter, and the page says so</span></a>
+        <a class="state" href="work.html"><span class="state-n">50</span><span>Real: the data in the repo</span></a>
+        <a class="state" href="work.html?state=overloaded"><span class="state-n">250</span><span>Overloaded: long groups fold, headings stay pinned</span></a>
+      </div>
+    </section>
+
+    <!-- Closing CTA ----------------------------------------------------- -->
+    <section class="closing">
+      <h2><span data-count="late">10</span> jobs are late.<br><em class="accent">Start there.</em></h2>
+      <a class="cta" href="work.html">
+        Explore the workspace
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Made by Sumit Prajapat for the Wyrd Media Labs frontend intern assignment. Not an official Wyrd Media Labs page.</p>
+    <p>Plain HTML, CSS and JavaScript · All names, clients and brands are made up.</p>
+  </footer>
+
+  <script type="module" src="js/landing.js"></script>
+</body>
+</html>

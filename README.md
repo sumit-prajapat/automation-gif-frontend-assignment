@@ -15,6 +15,8 @@ Before, every job had the same visual weight, so late and blocked work was easy 
 
 Starting point for comparison: [docs/starting-screen.png](docs/starting-screen.png)
 
+The site opens on a one-page overview (`/`) with the three questions, before and after, and the key decisions. Its **Explore the workspace** button leads to the redesigned screen itself at `/work.html`.
+
 ---
 
 ## The note
@@ -63,9 +65,9 @@ All three are answered by the three numbers at the top of the page. Each number 
 ### States
 
 Use the **Demo data** switch (foot of the sidebar on a laptop, below the list on a phone), or link straight to a state:
-- Normal: `/`
-- Empty: `/?state=empty`. The numbers read 0 and are disabled, the filters are hidden because there's nothing to filter, and a message explains what will appear here.
-- Overloaded (5×, 250 jobs): `/?state=overloaded`. These rows are generated from the real 50 with shifted dates and some varied statuses and priorities. The generator is deterministic, so the state looks the same on every visit.
+- Normal: `/work.html`
+- Empty: `/work.html?state=empty`. The numbers read 0 and are disabled, the filters are hidden because there's nothing to filter, and a message explains what will appear here.
+- Overloaded (5×, 250 jobs): `/work.html?state=overloaded`. These rows are generated from the real 50 with shifted dates and some varied statuses and priorities. The generator is deterministic, so the state looks the same on every visit.
 
 The page also handles a filter that matches nothing (a different message from "no data"), a loading state, and a failed fetch.
 
@@ -128,7 +130,7 @@ python3 -m http.server 8000
 # or: npx serve .
 ```
 
-Then open http://localhost:8000. Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.
+Then open http://localhost:8000 for the overview, or http://localhost:8000/work.html for the workspace. Opening the HTML files directly won't load the data, because browsers block `fetch` from `file://`.
 
 ## Deploy
 
@@ -141,7 +143,9 @@ It's a static site with no build step.
 
 | File | What it does |
 | --- | --- |
-| `index.html` | Page skeleton |
+| `index.html` | Overview page: the brief, before and after, the decisions, and the button into the workspace |
+| `work.html` | The workspace (the redesigned All work screen). `?focus=late`, `today` or `stuck` opens on one group |
+| `css/landing.css`, `js/landing.js` | Overview styles; its numbers are computed from the real data with the same rules as the workspace |
 | `css/tokens.css` | Colours (light and dark), type, spacing scale |
 | `css/app.css` | Layout and components, responsive rules at the end |
 | `js/data.js` | Loads the JSON, works out urgency, sorts, builds the 5× data |
