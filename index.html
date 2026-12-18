@@ -49,6 +49,18 @@
     <section class="answers" id="answers" aria-label="The three things to check first"></section>
     <div class="who" id="who" aria-label="Open work by person"></div>
 
+    <form class="filters" id="filters" role="search" onsubmit="return false">
+      <label class="sr-only" for="f-query">Search jobs</label>
+      <input type="search" id="f-query" placeholder="Search title, brand or ID" autocomplete="off">
+      <label class="sr-only" for="f-client">Client</label>
+      <select id="f-client"></select>
+      <label class="sr-only" for="f-owner">Person</label>
+      <select id="f-owner"></select>
+      <label class="sr-only" for="f-type">Type of work</label>
+      <select id="f-type"></select>
+    </form>
+    <p class="result-line" id="result-line" aria-live="polite"></p>
+
     <div id="list"></div>
   </main>
 

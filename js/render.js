@@ -162,3 +162,47 @@ export function renderList(target, items, names) {
       </section>`;
   }).join("");
 }
+
+const FOCUS_LABELS = { late: "Late", today: "Due today", stuck: "Waiting on someone" };
+
+/** Fill the selects once per dataset; options come from the data, not a list in the code. */
+export function fillFilterOptions(dom, items, people) {
+  const uniq = (key) => [...new Set(items.map((i) => i[key]))].sort();
+  const opt = (value, label, current) =>
+    `<option value="${escapeHtml(value)}"${value === current ? " selected" : ""}>${escapeHtml(label)}</option>`;
+  dom.client.innerHTML = opt("all", "All clients", state.client) + uniq("client").map((c) => opt(c, c, state.client)).join("");
+  dom.type.innerHTML = opt("all", "All types", state.type) + uniq("type").map((t) => opt(t, t, state.type)).join("");
+  const owners = new Set(items.flatMap((i) => i.owners));
+  dom.owner.innerHTML = opt("all", "Everyone", state.owner) + people
+    .filter((p) => owners.has(p.initials))
+    .map((p) => opt(p.initials, `${p.name} (${p.role})`, state.owner)).join("");
+}
+
+/** Keep the controls in step with state when something else (a tile, a chip) changed it. */
+export function syncFilterControls(dom) {
+  if (dom.query !== document.activeElement) dom.query.value = state.query;
+  for (const key of ["client", "owner", "type"]) {
+    dom[key].value = state[key];
+    dom[key].classList.toggle("is-set", state[key] !== "all");
+  }
+}
+
+/** "Showing 12 of 50" plus one removable chip per active filter. */
+export function renderResultLine(target, shown, total, names) {
+  const chips = [];
+  if (state.focus) chips.push(["focus", FOCUS_LABELS[state.focus]]);
+  if (state.client !== "all") chips.push(["client", state.client]);
+  if (state.owner !== "all") chips.push(["owner", names.get(state.owner)?.name ?? state.owner]);
+  if (state.type !== "all") chips.push(["type", state.type]);
+  if (state.query.trim()) chips.push(["query", `“${state.query.trim()}”`]);
+
+  const count = chips.length
+    ? `Showing ${shown} of ${total}`
+    : `${total} jobs · open work first, done is folded away`;
+  target.innerHTML =
+    `<span>${count}</span>` +
+    chips.map(([key, label]) =>
+      `<button type="button" class="chip" data-clear="${key}" aria-label="Remove filter: ${escapeHtml(label)}">${escapeHtml(label)}<span aria-hidden="true">×</span></button>`,
+    ).join("") +
+    (chips.length > 1 ? `<button type="button" class="link-button" data-clear="all">Clear all</button>` : "");
+}
