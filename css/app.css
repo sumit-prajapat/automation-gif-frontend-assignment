@@ -122,6 +122,24 @@ h1 {
 }
 .controls { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
 
+/* Demo-data switch. Only reviewers need it, so it lives at the foot of the
+   sidebar on a laptop and below the list on a phone, not in the top bar. */
+.demo {
+  position: fixed;
+  left: var(--s5);
+  bottom: var(--s5);
+  width: calc(218px - 2 * var(--s5));
+}
+.demo-label {
+  margin: 0 0 var(--s2);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.demo .switch { display: flex; }
+.demo .switch button { flex: 1 1 auto; padding: 6px 4px; white-space: nowrap; }
+
 /* Headline answers ----------------------------------------------------- */
 /* Three numbers, one per question the person opens this screen to ask. */
 .answers {
@@ -493,6 +511,14 @@ h1 {
   }
   .brand { border: 0; margin: 0; padding: 0; }
   .sidebar nav { display: none; } /* client links live in the Client filter */
+  .demo {
+    position: static;
+    width: auto;
+    padding: var(--s4);
+    border-top: 1px solid var(--rule);
+  }
+  .demo .switch { display: inline-flex; }
+  .demo .switch button { padding: 6px 9px; }
   .job {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -521,7 +547,9 @@ h1 {
   .answer-label { font-size: 10px; letter-spacing: 0.06em; }
   .answer-detail { font-size: 11.5px; }
   .answer-clear { display: none; }
-  .who { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--s4)); padding-right: var(--s4); }
+  .who { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--s4)); padding-right: var(--s7); }
+  /* The strip scrolls sideways; fading the right edge shows there is more. */
+  .who { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
 
   .filters input[type="search"] { flex-basis: 100%; }
   .filters select { flex: 1 1 0; min-width: 0; font-size: 12px; padding: 0 var(--s2); }
