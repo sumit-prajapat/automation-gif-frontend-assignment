@@ -459,3 +459,69 @@ h1 {
 @keyframes shimmer { to { background-position: -200% 0; } }
 .answers.is-empty .answer { cursor: default; opacity: 0.6; }
 .answers.is-empty .answer:hover { background: var(--surface); }
+
+/* Laptop -> tablet ----------------------------------------------------- */
+@media (max-width: 1100px) {
+  .main { padding: var(--s5) var(--s5) var(--s7); }
+  .topbar { flex-direction: column; align-items: stretch; }
+  .controls { justify-content: space-between; }
+}
+
+/* Tablet: sidebar folds into a thin top bar ---------------------------- */
+@media (max-width: 820px) {
+  body { display: block; }
+  .sidebar {
+    width: auto;
+    padding: var(--s3) var(--s4);
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .brand { border: 0; margin: 0; padding: 0; }
+  .sidebar nav { display: none; } /* client links live in the Client filter */
+  .job {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "body due"
+      "tags owners";
+    row-gap: var(--s2);
+  }
+  .job > div:first-child { grid-area: body; }
+  .job .tags { grid-area: tags; justify-content: flex-start; }
+  .job .owners-list { grid-area: owners; justify-self: end; }
+  .job .job-due { grid-area: due; align-self: start; }
+}
+
+/* Phone ---------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .main { padding: var(--s4) var(--s4) var(--s7); }
+  h1 { font-size: 30px; }
+  .subtitle { font-size: 14px; }
+  .controls { gap: var(--s2); }
+  .switch button { padding: 6px 7px; }
+  .switch-label { display: none; }
+
+  .answers { gap: var(--s2); }
+  .answer { padding: var(--s3) var(--s2) var(--s2) var(--s3); }
+  .answer-figure { font-size: 30px; }
+  .answer-label { font-size: 10px; letter-spacing: 0.06em; }
+  .answer-detail { font-size: 11.5px; }
+  .answer-clear { display: none; }
+
+  .filters input[type="search"] { flex-basis: 100%; }
+  .filters select { flex: 1 1 0; min-width: 0; font-size: 12px; padding: 0 var(--s2); }
+
+  .group-hint { display: none; }
+  .job { padding: var(--s3) var(--s2) var(--s3) var(--s3); gap: var(--s2) var(--s3); }
+  .job-title { font-size: 14px; }
+  .job-meta { white-space: normal; }
+  .job-due { font-size: 13px; }
+}
+
+/* Inputs on phones must be >=16px or iOS zooms the page on focus. */
+@media (max-width: 560px) and (pointer: coarse) {
+  .filters input[type="search"], .filters select { font-size: 16px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
