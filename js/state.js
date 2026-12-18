@@ -3,8 +3,43 @@
 
 const listeners = new Set();
 
+/**
+ * The sidebar's views. The three production stages split the 11 job types
+ * so every job sits in exactly one stage (13 + 16 + 21 = 50); each stage
+ * opens the same triage screen limited to its types. Admin and Hiring are
+ * internal pages, not job lists.
+ */
+export const VIEWS = {
+  all: { label: "All work", section: "Production" },
+  shoots: {
+    label: "Shoots", section: "Production",
+    blurb: "Pre-production: scripts, storyboards and shoot prep.",
+    types: ["Script", "Storyboard", "Shoot Prep"],
+  },
+  post: {
+    label: "Post", section: "Production",
+    blurb: "Edit to finish: cuts, feedback, grade and sound.",
+    types: ["Offline Cut", "Online Cut", "Edit Feedback", "Colour Grade", "Sound Mix"],
+  },
+  deliveries: {
+    label: "Deliveries", section: "Production",
+    blurb: "What ships: final deliveries and the thumbnails and captions that go with them.",
+    types: ["Final Delivery", "Thumbnail", "Caption Copy"],
+  },
+  admin: { label: "Admin", section: "Internal", title: "Team & workload", page: "team",
+           blurb: "Who is carrying what, and how much of it is late." },
+  hiring: { label: "Hiring", section: "Internal", page: "hiring" },
+};
+
+/** Jobs in a view: a stage keeps only its types; every other view sees all. */
+export function inView(items, view) {
+  const types = VIEWS[view]?.types;
+  return types ? items.filter((i) => types.includes(i.type)) : items;
+}
+
 export const state = {
   dataset: "real",     // real | empty | overloaded
+  view: "all",         // a key of VIEWS
   focus: null,         // late | today | stuck — set by the headline tiles
   client: "all",
   owner: "all",
@@ -53,7 +88,7 @@ const FOCUS_TEST = {
  *  this set, so clicking "Late" never zeroes the other two numbers. */
 export function applyBaseFilters(items) {
   const query = state.query.trim().toLowerCase();
-  return items.filter((item) => {
+  return inView(items, state.view).filter((item) => {
     if (state.client !== "all" && item.client !== state.client) return false;
     if (state.type !== "all" && item.type !== state.type) return false;
     if (state.owner !== "all" && !item.owners.includes(state.owner)) return false;

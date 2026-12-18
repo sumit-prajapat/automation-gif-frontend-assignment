@@ -116,7 +116,7 @@ function tagsFor(item) {
 function ownersFor(item, names) {
   const full = item.owners.map((o) => names.get(o)?.name ?? o);
   return `
-    <div class="owners-list" title="${escapeHtml(full.join(", "))}" aria-label="Owners: ${escapeHtml(full.join(", "))}">
+    <div class="owners-list" role="img" title="${escapeHtml(full.join(", "))}" aria-label="Owners: ${escapeHtml(full.join(", "))}">
       ${item.owners.map((o) => `<span class="avatar" aria-hidden="true">${escapeHtml(o)}</span>`).join("")}
     </div>`;
 }
@@ -288,4 +288,80 @@ export function renderDetail(target, item, names) {
           <span><span class="drawer-owner-name">${escapeHtml(p.name)}</span>${p.role ? `<span class="drawer-owner-role">${escapeHtml(p.role)}</span>` : ""}</span>
         </li>`).join("")}
     </ul>`;
+}
+
+/**
+ * Admin: the team and what each person is carrying, built from the same
+ * jobs as the list. Sorted by late work first, because that's where a lead
+ * would step in. "Open their jobs" jumps back to All work, filtered.
+ */
+export function renderTeam(target, items, people) {
+  const open = items.filter((i) => i.isOpen);
+  if (!open.length) {
+    target.innerHTML = `
+      <div class="empty">
+        <h2>No one is carrying open work</h2>
+        <p>When jobs are added, each person's load (and how much of it is late) will show up here.</p>
+      </div>`;
+    return;
+  }
+  const rows = people
+    .map((p) => {
+      const mine = open.filter((i) => i.owners.includes(p.initials));
+      return {
+        ...p,
+        open: mine.length,
+        late: mine.filter((i) => i.isLate).length,
+        today: mine.filter((i) => i.isToday).length,
+        stuck: mine.filter((i) => i.isStuck).length,
+        clients: [...new Set(mine.map((i) => i.client))].sort(),
+      };
+    })
+    .sort((a, b) => b.late - a.late || b.open - a.open);
+  const most = Math.max(1, ...rows.map((r) => r.open));
+  const totalLate = open.filter((i) => i.isLate).length;
+  const busy = rows.filter((r) => r.open).length;
+
+  target.innerHTML = `
+    <p class="page-lede">${open.length} open jobs across ${busy} people.${totalLate
+      ? ` <strong class="tone-late">${totalLate} are late</strong>, and most of that sits with the first cards below.` : ""}</p>
+    <div class="team">
+      ${rows.map((p) => `
+        <article class="person">
+          <header class="person-head">
+            <span class="avatar avatar-lg" aria-hidden="true">${escapeHtml(p.initials)}</span>
+            <div>
+              <h2>${escapeHtml(p.name)}</h2>
+              <p class="person-role">${escapeHtml(p.role)}</p>
+            </div>
+          </header>
+          <div class="person-load" aria-hidden="true">
+            <span class="load-open" style="width:${(p.open / most) * 100}%">
+              <span class="load-late" style="width:${p.open ? (p.late / p.open) * 100 : 0}%"></span>
+            </span>
+          </div>
+          <dl class="person-stats">
+            <div><dt>Open</dt><dd>${p.open}</dd></div>
+            <div data-tone="late"><dt>Late</dt><dd>${p.late}</dd></div>
+            <div data-tone="today"><dt>Today</dt><dd>${p.today}</dd></div>
+            <div data-tone="stuck"><dt>Waiting</dt><dd>${p.stuck}</dd></div>
+          </dl>
+          <p class="person-clients">${p.clients.length ? escapeHtml(p.clients.join(" · ")) : "No open jobs"}</p>
+          <button type="button" class="person-go" data-person="${escapeHtml(p.initials)}"${p.open ? "" : " disabled"}>
+            Open their jobs <span aria-hidden="true">→</span>
+          </button>
+        </article>`).join("")}
+    </div>`;
+}
+
+/** Hiring isn't in this tracker's data, so the page says that plainly
+ *  instead of inventing roles, and points to where the load actually is. */
+export function renderHiring(target) {
+  target.innerHTML = `
+    <div class="empty">
+      <h2>Hiring isn't tracked here yet</h2>
+      <p>This tracker only holds client jobs, so there are no open roles to show.
+         If you're here to see where the team is stretched, the workload page shows who is carrying the late work.</p>
+      <button type="button" class="button" data-view="admin">See team workload</button>
+    </div>`;
 }

@@ -3,7 +3,9 @@
 A redesign of the **All work** screen of a production studio's work tracker: 50 jobs, 5 clients.
 Before, every job had the same visual weight, so late and blocked work was easy to miss. Now the screen opens on what's late.
 
-**Live:** _add your Vercel / Netlify link here_
+**Live:** [wyrd-jobs-plain.netlify.app](https://wyrd-jobs-plain.netlify.app/) · workspace: [/work.html](https://wyrd-jobs-plain.netlify.app/work.html)
+
+**React version** (same design, more features): [wyrd-jobs-mgmt.netlify.app](https://wyrd-jobs-mgmt.netlify.app/) · code: [sumit-prajapat/wyrd-frontend-project](https://github.com/sumit-prajapat/wyrd-frontend-project)
 
 | Laptop | Phone |
 | --- | --- |
@@ -52,7 +54,13 @@ All three are answered by the three numbers at the top of the page. Each number 
 - **Done** (9 jobs) is folded away at the bottom, one click to open. Finished work isn't what you open this screen for.
 - **The three headline numbers** moved from nowhere to the top of the page.
 - **Long groups** in the 5× state show their top 12 jobs and a "Show all 36 late" button. This keeps one huge group from pushing "Due today" off the screen.
-- **Client links in the sidebar** now act as filters. On phones the sidebar is hidden, and the same filter is in the Client dropdown.
+- **Every sidebar item works.** The starter's links went nowhere.
+  - **Shoots, Post and Deliveries** split the 11 job types into production stages, so every job sits in exactly one (13 + 16 + 21 = 50). Each opens the same triage screen limited to that stage, with its own three numbers, and shows how many of its jobs are late before you click.
+  - **Admin** is a team & workload page built from the same jobs: each person's open, late, due-today and waiting work, late first, with "Open their jobs".
+  - **Hiring** has no data in this tracker, so it says so plainly and points to the workload page instead of inventing roles.
+  - **Client links** act as filters (from Admin they open All work for that client).
+  - The view is in the URL (`?view=post`), and on phones the views become a scrolling row at the top.
+- **Contrast.** The muted grey, the job IDs and the amber "today" text were under WCAG AA. They now pass (4.5:1) on every surface, checked with axe-core on every view in both themes.
 
 ### Choices worth explaining
 

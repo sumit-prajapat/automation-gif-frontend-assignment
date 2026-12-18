@@ -16,25 +16,26 @@
     <a class="brand" href="./" title="Back to the overview">Workspace</a>
     <nav>
       <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+      <a class="nav-link is-active" href="?view=all" data-view="all" aria-current="page">All work</a>
+      <a class="nav-link" href="?view=shoots" data-view="shoots">Shoots</a>
+      <a class="nav-link" href="?view=post" data-view="post">Post</a>
+      <a class="nav-link" href="?view=deliveries" data-view="deliveries">Deliveries</a>
 
       <p class="nav-label">Clients</p>
       <div id="client-links"></div>
 
       <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
+      <a class="nav-link" href="?view=admin" data-view="admin">Admin</a>
+      <a class="nav-link" href="?view=hiring" data-view="hiring">Hiring</a>
     </nav>
   </aside>
 
   <main class="main">
     <div class="topbar">
       <header class="page-head">
-        <p class="eyebrow">Production</p>
-        <h1>All work</h1>
+        <p class="eyebrow" id="eyebrow">Production</p>
+        <h1 id="title">All work</h1>
+        <p class="blurb" id="blurb" hidden></p>
         <p class="subtitle" id="subtitle"></p>
       </header>
       <div class="controls">
@@ -46,6 +47,9 @@
       </div>
     </div>
 
+    <div id="page" hidden></div>
+
+    <div id="triage">
     <section class="answers" id="answers" aria-label="The three things to check first"></section>
     <div class="who" id="who" aria-label="Open work by person"></div>
 
@@ -63,6 +67,7 @@
 
     <div id="list" aria-busy="true">
       <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
     </div>
   </main>
 

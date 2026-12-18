@@ -55,6 +55,14 @@ body {
 }
 .nav-link:hover { color: var(--ink); }
 .nav-link.is-active { color: var(--ink); font-weight: 500; }
+/* How much of each stage is late, before you click into it. */
+.nav-count {
+  float: right;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--late);
+  font-variant-numeric: tabular-nums;
+}
 
 /* Page ----------------------------------------------------------------- */
 .main {
@@ -82,6 +90,13 @@ h1 {
   font: 400 40px/1.1 var(--serif);
   letter-spacing: -0.01em;
 }
+.blurb {
+  margin: 0 0 var(--s2);
+  font: italic 17px/1.4 var(--serif);
+  color: var(--ink-soft);
+}
+.h1-client { font-style: italic; color: var(--ink-soft); }
+.h1-client::before { content: "· "; font-style: normal; color: var(--faint); }
 .subtitle {
   margin: 0;
   font: italic 15px var(--serif);
@@ -348,7 +363,7 @@ h1 {
   white-space: nowrap;
 }
 .job-meta .client-name { color: var(--ink-soft); }
-.job-id { font: 10.5px var(--mono); color: var(--faint); }
+.job-id { font: 10.5px var(--mono); color: var(--muted); }
 .sep { color: var(--faint); padding: 0 3px; }
 
 .tags { display: flex; gap: var(--s1); flex-wrap: wrap; justify-content: flex-end; }
@@ -404,7 +419,7 @@ h1 {
 .job[data-bucket="today"] .job-due { color: var(--today); font-style: normal; font-weight: 500; font-family: var(--sans); font-size: 13px; }
 
 .job.is-done .job-title { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); font-weight: 400; }
-.job.is-done .job-due { color: var(--faint); }
+.job.is-done .job-due { color: var(--muted); }
 
 .more {
   display: block;
@@ -548,6 +563,52 @@ h1 {
 }
 .nav-link.is-active-client { color: var(--ink); font-weight: 500; }
 
+/* Admin: team & workload ----------------------------------------------- */
+.page-lede { margin: 0 0 var(--s5); max-width: 60ch; color: var(--ink-soft); }
+.tone-late { color: var(--late); font-weight: 500; }
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--s4);
+}
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.person-head { display: flex; align-items: center; gap: var(--s3); }
+.person-head h2 { margin: 0; font: 400 20px/1.2 var(--serif); }
+.person-role { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.avatar-lg { width: 36px; height: 36px; font-size: 12px; }
+.person-load { height: 5px; border-radius: 3px; background: var(--rule-soft); overflow: hidden; }
+.load-open { display: block; height: 100%; border-radius: 3px; background: var(--faint); overflow: hidden; }
+.load-late { display: block; height: 100%; background: var(--late); }
+.person-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); margin: 0; }
+.person-stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.person-stats dt { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.person-stats dd { margin: 0; font: 400 24px/1 var(--serif); font-variant-numeric: tabular-nums; }
+.person-stats [data-tone="late"] dd { color: var(--late); }
+.person-stats [data-tone="today"] dd { color: var(--today); }
+.person-stats [data-tone="stuck"] dd { color: var(--stuck); }
+.person-clients { margin: 0; font-size: 12px; color: var(--ink-soft); }
+.person-go {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: var(--s2) var(--s3);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font: 500 12px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+.person-go:hover:not(:disabled) { border-color: var(--ink-soft); }
+.person-go:disabled { opacity: 0.45; cursor: default; }
+
 /* Empty, loading and error states -------------------------------------- */
 .empty {
   padding: var(--s7) var(--s5);
@@ -597,7 +658,19 @@ h1 {
     border-bottom: 1px solid var(--rule);
   }
   .brand { border: 0; margin: 0; padding: 0; }
-  .sidebar nav { display: none; } /* client links live in the Client filter */
+  /* The views become one scrolling row; client links live in the Client filter. */
+  .sidebar nav {
+    display: flex;
+    gap: var(--s4);
+    margin-top: var(--s3);
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .sidebar nav .nav-label, .sidebar nav #client-links { display: none; }
+  .nav-link { padding: var(--s1) 0; border-bottom: 2px solid transparent; }
+  .nav-link.is-active { border-bottom-color: var(--ink); }
+  .nav-count { float: none; margin-left: 2px; }
   .demo {
     position: static;
     width: auto;
