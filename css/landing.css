@@ -91,8 +91,14 @@ img { display: block; max-width: 100%; }
   }
 }
 .outline {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
+  /* Inter Tight is a variable font whose glyphs are built from overlapping
+     shapes; a bare text-stroke outlines every overlap (lines through the
+     "e", "n", "t"). Painting the stroke first and filling with the page
+     colour on top hides them. The fill covers the inner half of the
+     stroke, so widths below are double the visible line. */
+  color: var(--bg);
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
 }
 
 /* Top bar ---------------------------------------------------------------- */
@@ -213,7 +219,7 @@ h1 .line { display: block; }
 /* Shrink-wrap the accent line so the light theme's highlighter stays under the words. */
 h1 .accent.line { width: fit-content; margin-inline: auto; }
 h1 .accent { font-size: 1.04em; line-height: 1.05; letter-spacing: -0.02em; }
-h1 .outline { -webkit-text-stroke-width: clamp(1.5px, 0.22vw, 3px); }
+h1 .outline { -webkit-text-stroke-width: clamp(3px, 0.44vw, 6px); }
 
 .lede {
   max-width: 640px;
@@ -286,7 +292,7 @@ h1 .outline { -webkit-text-stroke-width: clamp(1.5px, 0.22vw, 3px); }
   text-transform: uppercase;
   white-space: nowrap;
 }
-.ticker-track > span:nth-child(4n + 3) { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.ticker-track > span:nth-child(4n + 3) { color: var(--bg-2); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; letter-spacing: 0.02em; }
 .tick-dot { color: var(--yellow); font-size: 0.6em; }
 :root[data-theme="light"] .tick-dot { color: var(--today); }
 @keyframes slide { to { transform: translateX(calc(-50% - 14px)); } }
@@ -310,7 +316,7 @@ h2 {
   letter-spacing: -0.04em;
 }
 h2 .accent { letter-spacing: -0.01em; }
-h2 .outline { -webkit-text-stroke-width: clamp(1.2px, 0.15vw, 2px); }
+h2 .outline { -webkit-text-stroke-width: clamp(2.4px, 0.3vw, 4px); }
 .section-lede { max-width: 560px; margin: 18px 0 0; color: var(--ink-2); }
 
 /* The three questions */
