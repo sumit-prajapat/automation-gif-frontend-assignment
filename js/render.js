@@ -53,10 +53,10 @@ export function renderAnswers(target, items) {
     return `
       <button type="button" class="answer" data-tone="${tile.id}" data-focus="${tile.id}"
               aria-pressed="${active}"${items.length === 0 ? " disabled" : ""}>
+        ${active ? `<span class="answer-clear" aria-hidden="true">✕ clear</span>` : ""}
         <span class="answer-figure">${tile.count}</span>
         <span class="answer-label">${escapeHtml(tile.label)}</span>
         <span class="answer-detail">${escapeHtml(tile.detail)}</span>
-        <span class="answer-clear">${active ? "showing these — click to clear" : "&nbsp;"}</span>
       </button>`;
   }).join("");
 }
@@ -225,7 +225,9 @@ export function renderNoMatch(target) {
     stuck: ["Nothing is held up", "No job is blocked or waiting on a client."],
   };
   const [title, body] = good ? messages[state.focus]
-    : ["No jobs match", "Nothing fits all of these filters together. Remove one, or clear them all."];
+    : state.focus
+      ? [`${messages[state.focus][0]} here`, "Nothing in this filtered view is " + { late: "late", today: "due today", stuck: "blocked or with the client" }[state.focus] + ". Remove a filter to look wider."]
+      : ["No jobs match", "Nothing fits all of these filters together. Remove one, or clear them all."];
   target.innerHTML = `
     <div class="empty"${good ? ' data-tone="good"' : ""}>
       <h2>${escapeHtml(title)}</h2>

@@ -2,6 +2,9 @@
 
 * { box-sizing: border-box; }
 
+/* Components set display:flex; the hidden attribute must still win. */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   display: flex;
@@ -131,7 +134,7 @@ h1 {
   border: 1px solid var(--rule);
   border-left: 3px solid var(--rule);
   border-radius: var(--radius);
-  padding: var(--s4) var(--s4) var(--s3);
+  padding: var(--s4);
   cursor: pointer;
   font: inherit;
   color: inherit;
@@ -174,8 +177,8 @@ h1 {
 .answer[aria-pressed="true"][data-tone="today"] { border-color: var(--today); }
 .answer[aria-pressed="true"][data-tone="stuck"] { border-color: var(--stuck); }
 .answer-clear {
-  display: block;
-  margin-top: var(--s1);
+  float: right;
+  margin-top: -2px;
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -190,8 +193,7 @@ h1 {
   padding: var(--s2) 0 var(--s4);
   margin-bottom: var(--s4);
   border-bottom: 1px solid var(--rule);
-  overflow-x: auto;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
 }
 .who-label {
   flex-shrink: 0;
@@ -287,8 +289,8 @@ h1 {
   border-left: 3px solid transparent;
 }
 .job:hover { background: var(--surface); }
-.job[data-bucket="late"] { border-left-color: var(--late); background: var(--late-bg); }
-.job[data-bucket="late"]:hover { background: var(--late-bg); filter: brightness(0.985); }
+.job[data-bucket="late"] { border-left-color: var(--late); background: color-mix(in srgb, var(--late-bg) 70%, transparent); }
+.job[data-bucket="late"]:hover { background: var(--late-bg); }
 .job[data-bucket="today"] { border-left-color: var(--today); }
 .job[data-bucket="stuck"] { border-left-color: var(--stuck); }
 
@@ -506,6 +508,7 @@ h1 {
   .answer-label { font-size: 10px; letter-spacing: 0.06em; }
   .answer-detail { font-size: 11.5px; }
   .answer-clear { display: none; }
+  .who { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--s4)); padding-right: var(--s4); }
 
   .filters input[type="search"] { flex-basis: 100%; }
   .filters select { flex: 1 1 0; min-width: 0; font-size: 12px; padding: 0 var(--s2); }
