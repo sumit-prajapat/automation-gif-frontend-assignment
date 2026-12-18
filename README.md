@@ -1,58 +1,109 @@
-# Frontend assignment: "What do I do first?"
+# All work: "What do I do first?"
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A redesign of the **All work** screen of a production studio's work tracker: 50 jobs, 5 clients.
+Before, every job had the same visual weight, so late and blocked work was easy to miss. Now the screen opens on what's late.
 
-![The starting screen](docs/starting-screen.png)
+**Live:** _add your Vercel / Netlify link here_
 
-All names, clients and brands in this repo are made up.
+| Laptop | Phone |
+| --- | --- |
+| ![Laptop, light theme](docs/after-laptop-light.png) | ![Phone](docs/after-phone.png) |
 
-## Your task
+Starting point for comparison: [docs/starting-screen.png](docs/starting-screen.png)
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+---
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+## The note
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+### The 3 questions someone has at 10 am
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+1. **What's already late, and how late is it?**
+2. **What has to go out today?**
+3. **What's stuck with someone else, and who's holding it?**
 
-**Time:** about 5 hours in total. Take up to 5 days.
+All three are answered by the three numbers at the top of the page. Each number is also a button that filters the list, so the number and the list behind it always match.
 
-**AI tools are allowed.** Add a short note on how you used them.
+### What I removed
+
+- **"Normal" priority.** 24 of the 50 jobs are normal, so printing the word on every row was noise. Only Urgent, High and Low now show as tags. No tag means normal.
+- **The column headers and the 9-column table.** A table gives every column equal weight. The new rows give most of the weight to the title and the due date.
+- **Raw due dates as the main label.** "Nov 17" makes you do date arithmetic. The row now says **"3 days late"**, **"Due today"** or **"Fri Nov 27"**. The exact date is still available on hover through `<time datetime>`.
+
+### What I grouped
+
+- **Jobs are grouped by urgency:** Late → Due today → Waiting on someone → Next 7 days → Later → Done. That's the order you'd work through them. Each job appears in exactly one group, and tags keep the rest of its status. For example, a late job that is also blocked still shows a **Blocked** tag.
+- **Client, brand, type and ID** go on one quiet line under the title. They help you recognise a job but rarely decide what to do first.
+- **Owners** are shown as initials, with full names on hover and for screen readers.
+- **Workload by person:** a strip under the numbers shows each person's open jobs and how many of them are late. Clicking a person filters to their jobs.
+
+### What I moved or hid behind a click
+
+- **Done** (9 jobs) is folded away at the bottom, one click to open. Finished work isn't what you open this screen for.
+- **The three headline numbers** moved from nowhere to the top of the page.
+- **Long groups** in the 5× state show their top 12 jobs and a "Show all 36 late" button. This keeps one huge group from pushing "Due today" off the screen.
+- **Client links in the sidebar** now act as filters. On phones the sidebar is hidden, and the same filter is in the Client dropdown.
+
+### Choices worth explaining
+
+- **Colour only means status:** red for late, amber for today, purple for waiting on someone, green for done. Late rows also get a tinted background and a red edge, so you can spot them without reading the text.
+- **Sort order inside a group:** priority first, then the soonest (or most overdue) date. The group already tells you how urgent a job is; the sort decides which job comes first.
+- **The "Waiting on someone" number (12) is larger than its group (7).** Five of the waiting jobs are also late or due today, so they sit in those groups. Clicking the number shows all 12.
+- **The headline numbers follow the filters** (pick Kestrel Motors and you see Kestrel's numbers). Clicking one number never zeroes the other two.
+- I kept the starter's look (warm paper, Newsreader serif) and changed the hierarchy instead. All spacing comes from one 4px scale in `css/tokens.css`.
+
+### States
+
+Use the **Data** switch in the top bar, or link straight to a state:
+- Normal: `/`
+- Empty: `/?state=empty`. The numbers read 0 and are disabled, the filters are hidden because there's nothing to filter, and a message explains what will appear here.
+- Overloaded (5×, 250 jobs): `/?state=overloaded`. These rows are generated from the real 50 with shifted dates and some varied statuses and priorities. The generator is deterministic, so the state looks the same on every visit.
+
+The page also handles a filter that matches nothing (a different message from "no data"), a loading state, and a failed fetch.
+
+### Fields added
+
+None in the JSON. Everything new (days late, due label, urgency group, "waiting on someone") is calculated in `js/data.js` from `due`, `status` and `today`. Dates are read as UTC, so a job never changes group because of the viewer's timezone.
+
+### How I used AI
+
+_Edit this to be accurate for you._ I used Claude (Anthropic) as a pair programmer. I chose the three questions and the grouping, and used the AI to draft the module structure, CSS and commit messages, then to screenshot the page in headless Chrome at laptop and phone sizes, in both themes and all three states. That screenshot pass caught a real bug: the empty state still showed the filters, because `display:flex` was overriding the `hidden` attribute. I reviewed and changed _(say what you changed)_.
+
+---
 
 ## Run it
 
-No install needed. From this folder:
+No install or build step. From this folder:
 
 ```bash
 python3 -m http.server 8000
 # or: npx serve .
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Then open http://localhost:8000. Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.
+
+## Deploy
+
+It's a static site with no build step.
+- **Netlify:** "Add new site → Import from Git", pick the repo, leave the build command empty, publish directory `/`.
+- **Vercel:** "Add New → Project", import the repo, framework preset **Other**, no build command, output directory `.`.
+- **GitHub Pages:** Settings → Pages → Deploy from branch → `main` / root.
+
+## Code map
+
+| File | What it does |
+| --- | --- |
+| `index.html` | Page skeleton |
+| `css/tokens.css` | Colours (light and dark), type, spacing scale |
+| `css/app.css` | Layout and components, responsive rules at the end |
+| `js/data.js` | Loads the JSON, works out urgency, sorts, builds the 5× data |
+| `js/state.js` | One state object for filters, plus the filter logic |
+| `js/render.js` | Headline numbers, people strip, filters, grouped list, empty states |
+| `js/theme.js` | Light / Auto / Dark switch, remembered in localStorage |
+| `js/app.js` | Wires everything up and handles events |
 
 ## The data
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
+- `data/work-items.json`: `today` (treated as the current date, 2026-11-20) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
 - `data/people-and-clients.json`: who the initials belong to, and each client's brands.
 
-You may add fields if your design needs them; say which and why.
-
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+All names, clients and brands are made up.
