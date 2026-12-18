@@ -328,7 +328,19 @@ h1 {
   color: var(--ink-soft);
   white-space: nowrap;
 }
-.tag-status-todo { color: var(--muted); }
+/* Only tags that change what you do next get a pill: Urgent, High, Blocked,
+   With client. "To do", "In progress" and "Low" are on half the rows, so they
+   drop to plain text and stop competing with the ones that matter. */
+.tag-status-todo,
+.tag-status-in_progress,
+.tag-priority-low {
+  border-color: transparent;
+  padding-left: 2px;
+  padding-right: 2px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
 .tag-status-in_progress::before {
   content: "";
   width: 6px; height: 6px;
@@ -340,7 +352,6 @@ h1 {
 .tag-status-done { color: var(--ok); border-color: currentColor; }
 .tag-priority-urgent { color: var(--late); border-color: currentColor; text-transform: uppercase; font-size: 9.5px; letter-spacing: 0.1em; }
 .tag-priority-high { color: var(--ink); border-color: var(--ink-soft); }
-.tag-priority-low { color: var(--faint); border-style: dashed; }
 
 .owners-list { display: flex; }
 .owners-list .avatar + .avatar { margin-left: -5px; }
