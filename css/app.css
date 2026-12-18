@@ -427,3 +427,35 @@ h1 {
   text-underline-offset: 2px;
 }
 .nav-link.is-active-client { color: var(--ink); font-weight: 500; }
+
+/* Empty, loading and error states -------------------------------------- */
+.empty {
+  padding: var(--s7) var(--s5);
+  text-align: center;
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.empty h2 { margin: 0 0 var(--s2); font: 400 24px/1.2 var(--serif); }
+.empty p { margin: 0 auto var(--s4); max-width: 42ch; color: var(--ink-soft); }
+.empty .button {
+  display: inline-block;
+  padding: var(--s2) var(--s4);
+  background: var(--ink);
+  color: var(--page);
+  border: 0;
+  border-radius: var(--radius);
+  font: 500 12px var(--sans);
+  cursor: pointer;
+}
+.empty[data-tone="good"] h2 { color: var(--ok); }
+.skeleton {
+  height: 56px;
+  margin-bottom: 1px;
+  background: linear-gradient(90deg, var(--surface-sunk), var(--surface), var(--surface-sunk));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+.answers.is-empty .answer { cursor: default; opacity: 0.6; }
+.answers.is-empty .answer:hover { background: var(--surface); }

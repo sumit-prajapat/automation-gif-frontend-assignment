@@ -47,11 +47,12 @@ export function renderAnswers(target, items) {
     },
   ];
 
+  target.classList.toggle("is-empty", items.length === 0);
   target.innerHTML = tiles.map((tile) => {
     const active = state.focus === tile.id;
     return `
       <button type="button" class="answer" data-tone="${tile.id}" data-focus="${tile.id}"
-              aria-pressed="${active}">
+              aria-pressed="${active}"${items.length === 0 ? " disabled" : ""}>
         <span class="answer-figure">${tile.count}</span>
         <span class="answer-label">${escapeHtml(tile.label)}</span>
         <span class="answer-detail">${escapeHtml(tile.detail)}</span>
@@ -205,4 +206,39 @@ export function renderResultLine(target, shown, total, names) {
       `<button type="button" class="chip" data-clear="${key}" aria-label="Remove filter: ${escapeHtml(label)}">${escapeHtml(label)}<span aria-hidden="true">×</span></button>`,
     ).join("") +
     (chips.length > 1 ? `<button type="button" class="link-button" data-clear="all">Clear all</button>` : "");
+}
+
+/** No data at all: a different problem from "your filters hide everything". */
+export function renderNoData(target) {
+  target.innerHTML = `
+    <div class="empty">
+      <h2>No work yet</h2>
+      <p>When jobs are added for any client, the late ones, the ones due today and the ones waiting on someone will show up here first.</p>
+    </div>`;
+}
+
+export function renderNoMatch(target) {
+  const good = state.focus && !state.query.trim() && state.client === "all" && state.owner === "all" && state.type === "all";
+  const messages = {
+    late: ["Nothing is late", "Every open job is on or ahead of its due date."],
+    today: ["Nothing lands today", "No open job is due today."],
+    stuck: ["Nothing is held up", "No job is blocked or waiting on a client."],
+  };
+  const [title, body] = good ? messages[state.focus]
+    : ["No jobs match", "Nothing fits all of these filters together. Remove one, or clear them all."];
+  target.innerHTML = `
+    <div class="empty"${good ? ' data-tone="good"' : ""}>
+      <h2>${escapeHtml(title)}</h2>
+      <p>${escapeHtml(body)}</p>
+      <button type="button" class="button" data-clear="all">Show all work</button>
+    </div>`;
+}
+
+export function renderError(target, error) {
+  target.innerHTML = `
+    <div class="empty">
+      <h2>Couldn't load the work list</h2>
+      <p>${escapeHtml(error.message)}. If you opened the file directly, serve the folder instead (see README).</p>
+      <button type="button" class="button" onclick="location.reload()">Try again</button>
+    </div>`;
 }
