@@ -1,4 +1,4 @@
-import { escapeHtml, BUCKETS, triageSort } from "./data.js";
+import { escapeHtml, BUCKETS, sortFor } from "./data.js";
 import { state } from "./state.js";
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -140,7 +140,7 @@ function renderJob(item, names) {
 export function renderList(target, items, names) {
   const groups = BUCKETS.map((bucket) => ({
     ...bucket,
-    items: items.filter((i) => i.bucket === bucket.id).sort(triageSort),
+    items: items.filter((i) => i.bucket === bucket.id).sort(sortFor(bucket.id)),
   })).filter((g) => g.items.length);
 
   target.innerHTML = groups.map((group) => {

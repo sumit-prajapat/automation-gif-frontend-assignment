@@ -107,6 +107,19 @@ export function triageSort(a, b) {
   return a.id.localeCompare(b.id);
 }
 
+/** Late is the exception: the question there is "how late", so the most
+ *  overdue job leads and the column of "N days late" reads in order.
+ *  Priority still breaks ties, and the Urgent/High tag stays on the row. */
+function lateSort(a, b) {
+  if (a.days !== b.days) return a.days - b.days;
+  if (a.priorityRank !== b.priorityRank) return a.priorityRank - b.priorityRank;
+  return a.id.localeCompare(b.id);
+}
+
+export function sortFor(bucketId) {
+  return bucketId === "late" ? lateSort : triageSort;
+}
+
 /**
  * The overloaded state: five times the data, built from the real rows so the
  * shape of the work stays believable. Deterministic, so the state looks the
