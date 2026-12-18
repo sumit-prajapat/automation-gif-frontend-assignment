@@ -1,0 +1,103 @@
+/* Design tokens. One palette, two themes.
+   The starter's editorial look (warm paper, Newsreader serif) is kept on purpose:
+   the redesign changes hierarchy, not the house style. */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces and rules */
+  --page: #f4f1e6;
+  --surface: #fbf9f2;
+  --surface-sunk: #efebdd;
+  --sidebar: #ebe7d9;
+  --rule: #ddd8c8;
+  --rule-soft: #e6e1d2;
+
+  /* Ink */
+  --ink: #23211c;
+  --ink-soft: #57534a;
+  --muted: #8f8a7d;
+  --faint: #b3ae9f;
+
+  /* Meaning. Colour is reserved for state, never decoration. */
+  --accent: #b8742f;
+  --late: #b2362a;
+  --late-bg: #f6e4df;
+  --today: #9a6a12;
+  --today-bg: #f7ecd6;
+  --stuck: #6b4ea8;
+  --stuck-bg: #ece7f7;
+  --ok: #4f7040;
+  --ok-bg: #e7eedf;
+
+  /* Type */
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Spacing scale (4px base) — every gap in the page comes from here */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  --radius: 3px;
+  --shadow: 0 1px 2px rgba(35, 33, 28, 0.06);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #16150f;
+  --surface: #1e1c15;
+  --surface-sunk: #121109;
+  --sidebar: #131208;
+  --rule: #332f22;
+  --rule-soft: #272419;
+
+  --ink: #ece7d6;
+  --ink-soft: #bdb7a4;
+  --muted: #8d8775;
+  --faint: #6c6757;
+
+  --accent: #d79a4e;
+  --late: #e8796a;
+  --late-bg: #341b17;
+  --today: #d9a84b;
+  --today-bg: #312414;
+  --stuck: #a98ce0;
+  --stuck-bg: #241d33;
+  --ok: #8fae71;
+  --ok-bg: #1d2417;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #16150f;
+    --surface: #1e1c15;
+    --surface-sunk: #121109;
+    --sidebar: #131208;
+    --rule: #332f22;
+    --rule-soft: #272419;
+    --ink: #ece7d6;
+    --ink-soft: #bdb7a4;
+    --muted: #8d8775;
+    --faint: #6c6757;
+    --accent: #d79a4e;
+    --late: #e8796a;
+    --late-bg: #341b17;
+    --today: #d9a84b;
+    --today-bg: #312414;
+    --stuck: #a98ce0;
+    --stuck-bg: #241d33;
+    --ok: #8fae71;
+    --ok-bg: #1d2417;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}

@@ -1,3 +1,5 @@
+import { initTheme } from "./theme.js";
+
 // Renders the "All work" page from data/work-items.json.
 // This is the starting point of the assignment: change anything you like.
 
@@ -38,7 +40,8 @@ function renderRow(item, today) {
 }
 
 async function main() {
-  const res = await fetch("data/work-items.json");
+  initTheme();
+  const res = await fetch("../data/work-items.json");
   const { today, items } = await res.json();
 
   const clients = [...new Set(items.map((i) => i.client))];
