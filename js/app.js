@@ -5,13 +5,13 @@ import {
 } from "./state.js";
 import {
   renderAnswers, renderWho, renderList, fillFilterOptions, syncFilterControls,
-  renderResultLine, renderNoData, renderNoMatch, renderError,
+  renderResultLine, renderNoData, renderNoMatch, renderError, renderDetail,
 } from "./render.js";
 
 const $ = (id) => document.getElementById(id);
 const dom = {
   answers: $("answers"), who: $("who"), list: $("list"), subtitle: $("subtitle"),
-  clientLinks: $("client-links"), resultLine: $("result-line"), filterForm: $("filters"),
+  clientLinks: $("client-links"), drawer: $("drawer"), resultLine: $("result-line"), filterForm: $("filters"),
   filters: { query: $("f-query"), client: $("f-client"), owner: $("f-owner"), type: $("f-type") },
 };
 
@@ -104,6 +104,12 @@ async function main() {
 
   document.addEventListener("click", (event) => {
     const t = event.target;
+    const open = t.closest("[data-open]");
+    if (open) {
+      const item = all.find((i) => i.id === open.dataset.open);
+      if (item) { renderDetail(dom.drawer, item, names); dom.drawer.showModal(); }
+      return;
+    }
     const ds = t.closest("[data-dataset]");
     if (ds) {
       writeUrl(ds.dataset.dataset);
@@ -132,6 +138,9 @@ async function main() {
     const more = t.closest("[data-expand]");
     if (more) { const e = new Set(state.expanded); e.add(more.dataset.expand); update({ expanded: e }); }
   });
+
+  // Clicking the dimmed page behind the panel closes it.
+  dom.drawer.addEventListener("click", (e) => { if (e.target === dom.drawer) dom.drawer.close(); });
 
   subscribe(render);
   state.dataset = datasetFromUrl();

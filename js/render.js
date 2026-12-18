@@ -1,4 +1,4 @@
-import { escapeHtml, BUCKETS, sortFor } from "./data.js";
+import { escapeHtml, BUCKETS, sortFor, formatLongDate } from "./data.js";
 import { state } from "./state.js";
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -125,7 +125,7 @@ function renderJob(item, names) {
   return `
     <li class="job${item.isDone ? " is-done" : ""}" data-bucket="${item.bucket}">
       <div>
-        <p class="job-title">${escapeHtml(item.title)}</p>
+        <p class="job-title"><button type="button" class="job-open" data-open="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button></p>
         <p class="job-meta">
           <span class="client-name">${escapeHtml(item.client)}</span><span class="sep">·</span>${escapeHtml(item.brand)}<span class="sep">·</span>${escapeHtml(item.type)}<span class="sep">·</span><span class="job-id">${escapeHtml(item.id)}</span>
         </p>
@@ -243,4 +243,49 @@ export function renderError(target, error) {
       <p>${escapeHtml(error.message)}. If you opened the file directly, serve the folder instead (see README).</p>
       <button type="button" class="button" onclick="location.reload()">Try again</button>
     </div>`;
+}
+
+const PRIORITY_LABELS = { urgent: "Urgent", high: "High", normal: "Normal", low: "Low" };
+
+/** One sentence on why this job sits where it does in the list. */
+function whyLine(item) {
+  const parts = [];
+  if (item.isDone) parts.push("Finished.");
+  else if (item.isLate) parts.push(`${item.dueLabel.replace(/^./, (c) => c.toUpperCase())}: it was due ${formatLongDate(item.due)}.`);
+  else if (item.isToday) parts.push("Due today.");
+  else parts.push(`Due ${formatLongDate(item.due)}, in ${item.days === 1 ? "1 day" : `${item.days} days`}.`);
+  if (item.isBlocked) parts.push("Blocked: it can't move until someone clears it.");
+  if (item.withClient) parts.push("With the client: waiting on their feedback.");
+  return parts.join(" ");
+}
+
+/** The detail panel: everything about one job, one click away from the row. */
+export function renderDetail(target, item, names) {
+  const owners = item.owners.map((o) => names.get(o) ?? { initials: o, name: o, role: "" });
+  const row = (label, value) => `<div><dt>${escapeHtml(label)}</dt><dd>${value}</dd></div>`;
+  target.dataset.bucket = item.bucket;
+  target.innerHTML = `
+    <div class="drawer-head">
+      <p class="drawer-id">${escapeHtml(item.id)}</p>
+      <form method="dialog"><button class="drawer-close" aria-label="Close details">×</button></form>
+    </div>
+    <h2 id="drawer-title">${escapeHtml(item.title)}</h2>
+    <p class="drawer-why">${escapeHtml(whyLine(item))}</p>
+    <div class="tags">${tagsFor(item)}</div>
+    <dl class="drawer-facts">
+      ${row("Due", `<time datetime="${escapeHtml(item.due)}">${escapeHtml(formatLongDate(item.due, true))}</time> <span class="drawer-due">${escapeHtml(item.dueLabel)}</span>`)}
+      ${row("Status", escapeHtml(item.statusLabel))}
+      ${row("Priority", escapeHtml(PRIORITY_LABELS[item.priority] ?? item.priority))}
+      ${row("Client", escapeHtml(item.client))}
+      ${row("Brand", escapeHtml(item.brand))}
+      ${row("Type", escapeHtml(item.type))}
+    </dl>
+    <h3 class="drawer-sub">${owners.length === 1 ? "Owner" : "Owners"}</h3>
+    <ul class="drawer-owners">
+      ${owners.map((p) => `
+        <li>
+          <span class="avatar" aria-hidden="true">${escapeHtml(p.initials)}</span>
+          <span><span class="drawer-owner-name">${escapeHtml(p.name)}</span>${p.role ? `<span class="drawer-owner-role">${escapeHtml(p.role)}</span>` : ""}</span>
+        </li>`).join("")}
+    </ul>`;
 }
