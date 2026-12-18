@@ -117,35 +117,6 @@ h1 {
 }
 .controls { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
 
-/* Table (starting point — replaced by the grouped list in a later commit) */
-.work-table { width: 100%; border-collapse: collapse; }
-.work-table th {
-  text-align: left;
-  font-weight: 400;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding: 10px 8px 10px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.work-table td {
-  padding: 8px 8px 8px 0;
-  border-bottom: 1px solid var(--rule-soft);
-  white-space: nowrap;
-  vertical-align: middle;
-}
-.work-table td.title { white-space: normal; padding-right: var(--s5); }
-.id { font: 10.5px var(--mono); color: var(--faint); }
-.client, .brand-cell, .type { color: var(--ink-soft); }
-.is-done .title { color: var(--faint); text-decoration: line-through; }
-.status { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-.priority { color: var(--ink-soft); }
-.priority.urgent { color: var(--late); text-transform: uppercase; font-size: 11px; }
-.owners { color: var(--ink-soft); }
-.due { font: italic 13px var(--serif); color: var(--muted); text-align: right; }
-.due.is-overdue { color: var(--late); }
-
 /* Headline answers ----------------------------------------------------- */
 /* Three numbers, one per question the person opens this screen to ask. */
 .answers {
@@ -264,3 +235,135 @@ h1 {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+
+/* Grouped list --------------------------------------------------------- */
+.group { margin-bottom: var(--s6); }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--rule);
+}
+.group-head h2 {
+  margin: 0;
+  font: 400 22px/1.2 var(--serif);
+}
+.group-count {
+  font: 500 12px var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.group-hint {
+  margin: 0;
+  font: italic 13px var(--serif);
+  color: var(--muted);
+}
+.group-toggle {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  padding: var(--s1) 0;
+  font: 500 11px var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.group-toggle:hover { color: var(--ink); }
+.group[data-group="late"] h2 { color: var(--late); }
+.group[data-group="today"] h2 { color: var(--today); }
+.group[data-group="stuck"] h2 { color: var(--stuck); }
+
+.jobs { list-style: none; margin: 0; padding: 0; }
+
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto 112px;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s3) var(--s3) var(--s3) var(--s4);
+  border-bottom: 1px solid var(--rule-soft);
+  border-left: 3px solid transparent;
+}
+.job:hover { background: var(--surface); }
+.job[data-bucket="late"] { border-left-color: var(--late); background: var(--late-bg); }
+.job[data-bucket="late"]:hover { background: var(--late-bg); filter: brightness(0.985); }
+.job[data-bucket="today"] { border-left-color: var(--today); }
+.job[data-bucket="stuck"] { border-left-color: var(--stuck); }
+
+.job-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.job-meta {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.job-meta .client-name { color: var(--ink-soft); }
+.job-id { font: 10.5px var(--mono); color: var(--faint); }
+.sep { color: var(--faint); padding: 0 3px; }
+
+.tags { display: flex; gap: var(--s1); flex-wrap: wrap; justify-content: flex-end; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.tag-status-todo { color: var(--muted); }
+.tag-status-in_progress::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.tag-status-client_review { color: var(--stuck); border-color: currentColor; }
+.tag-status-blocked { color: var(--surface); background: var(--stuck); border-color: var(--stuck); }
+.tag-status-done { color: var(--ok); border-color: currentColor; }
+.tag-priority-urgent { color: var(--late); border-color: currentColor; text-transform: uppercase; font-size: 9.5px; letter-spacing: 0.1em; }
+.tag-priority-high { color: var(--ink); border-color: var(--ink-soft); }
+.tag-priority-low { color: var(--faint); border-style: dashed; }
+
+.owners-list { display: flex; }
+.owners-list .avatar + .avatar { margin-left: -5px; }
+.owners-list .avatar { background: var(--surface); }
+
+.job-due {
+  text-align: right;
+  font: italic 14px var(--serif);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.job[data-bucket="late"] .job-due { color: var(--late); font-style: normal; font-weight: 500; font-family: var(--sans); font-size: 13px; }
+.job[data-bucket="today"] .job-due { color: var(--today); font-style: normal; font-weight: 500; font-family: var(--sans); font-size: 13px; }
+
+.job.is-done .job-title { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); font-weight: 400; }
+.job.is-done .job-due { color: var(--faint); }
+
+.more {
+  display: block;
+  width: 100%;
+  margin-top: var(--s2);
+  padding: var(--s2);
+  background: none;
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius);
+  font: 500 12px var(--sans);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.more:hover { color: var(--ink); border-color: var(--ink-soft); }

@@ -1,4 +1,4 @@
-import { escapeHtml } from "./data.js";
+import { escapeHtml, BUCKETS, triageSort } from "./data.js";
 import { state } from "./state.js";
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -96,4 +96,69 @@ export function renderWho(target, items, people) {
           ${p.late ? `<span class="late-count">${p.late} late</span>` : ""}
         </button>`;
     }).join("");
+}
+
+
+// When a group is longer than this, show the top of it and a "show all" button.
+// At normal volume nothing is hidden; in the 5x state the list stays scannable.
+const CAP = 12;
+
+function tagsFor(item) {
+  const tags = [];
+  if (item.priority !== "normal") {
+    tags.push(`<span class="tag tag-priority-${item.priority}">${escapeHtml(item.priority === "urgent" ? "Urgent" : item.priority === "high" ? "High" : "Low")}</span>`);
+  }
+  tags.push(`<span class="tag tag-status-${item.status}">${escapeHtml(item.statusLabel)}</span>`);
+  return tags.join("");
+}
+
+function ownersFor(item, names) {
+  const full = item.owners.map((o) => names.get(o)?.name ?? o);
+  return `
+    <div class="owners-list" title="${escapeHtml(full.join(", "))}" aria-label="Owners: ${escapeHtml(full.join(", "))}">
+      ${item.owners.map((o) => `<span class="avatar" aria-hidden="true">${escapeHtml(o)}</span>`).join("")}
+    </div>`;
+}
+
+function renderJob(item, names) {
+  return `
+    <li class="job${item.isDone ? " is-done" : ""}" data-bucket="${item.bucket}">
+      <div>
+        <p class="job-title">${escapeHtml(item.title)}</p>
+        <p class="job-meta">
+          <span class="client-name">${escapeHtml(item.client)}</span><span class="sep">·</span>${escapeHtml(item.brand)}<span class="sep">·</span>${escapeHtml(item.type)}<span class="sep">·</span><span class="job-id">${escapeHtml(item.id)}</span>
+        </p>
+      </div>
+      <div class="tags">${tagsFor(item)}</div>
+      ${ownersFor(item, names)}
+      <div class="job-due"><time datetime="${escapeHtml(item.due)}" title="Due ${escapeHtml(item.due)}">${escapeHtml(item.dueLabel)}</time></div>
+    </li>`;
+}
+
+/** The list, grouped in the order a person deals with it. */
+export function renderList(target, items, names) {
+  const groups = BUCKETS.map((bucket) => ({
+    ...bucket,
+    items: items.filter((i) => i.bucket === bucket.id).sort(triageSort),
+  })).filter((g) => g.items.length);
+
+  target.innerHTML = groups.map((group) => {
+    const isDone = group.id === "done";
+    const open = isDone ? state.showDone : true;
+    const expanded = state.expanded.has(group.id);
+    const shown = !open ? [] : expanded ? group.items : group.items.slice(0, CAP);
+    const hidden = group.items.length - shown.length;
+
+    return `
+      <section class="group" data-group="${group.id}" aria-labelledby="g-${group.id}">
+        <header class="group-head">
+          <h2 id="g-${group.id}">${escapeHtml(group.label)}</h2>
+          <span class="group-count">${group.items.length}</span>
+          ${group.hint ? `<p class="group-hint">${escapeHtml(group.hint)}</p>` : ""}
+          ${isDone ? `<button type="button" class="group-toggle" data-toggle-done aria-expanded="${open}">${open ? "Hide" : "Show"}</button>` : ""}
+        </header>
+        ${shown.length ? `<ul class="jobs">${shown.map((i) => renderJob(i, names)).join("")}</ul>` : ""}
+        ${open && hidden > 0 ? `<button type="button" class="more" data-expand="${group.id}">Show all ${group.items.length} ${escapeHtml(group.label.toLowerCase())}</button>` : ""}
+      </section>`;
+  }).join("");
 }
