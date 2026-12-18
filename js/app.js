@@ -144,6 +144,10 @@ async function main() {
 
   subscribe(render);
   state.dataset = datasetFromUrl();
+  // ?focus=late|today|stuck opens with that headline number already selected,
+  // so the overview page can link straight to "what's late".
+  const focus = new URLSearchParams(location.search).get("focus");
+  if (["late", "today", "stuck"].includes(focus)) state.focus = focus;
   render();
 }
 

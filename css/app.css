@@ -30,6 +30,9 @@ body {
   padding: var(--s6) var(--s5);
 }
 .brand {
+  display: block;
+  color: inherit;
+  text-decoration: none;
   font: italic 19px var(--serif);
   padding-bottom: var(--s3);
   border-bottom: 1px solid var(--rule);
